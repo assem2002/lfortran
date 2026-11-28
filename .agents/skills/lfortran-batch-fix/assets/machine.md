@@ -79,6 +79,7 @@ Rules that follow from sharing one slot:
   A reviewer's "Fix in this PR" bugs come to you as `rework` findings; fix them the same way, or write in `round_<k>.md` why it belongs in its own PR.
 - **Comments in code:** the user keeps them to one line or none. Put the reasoning in the commit message.
 - **Plain English in everything a person reads:** code comments, commit messages, `pr_body.md` and drafted replies. Use short, common words and short, direct sentences that say what happens and where. No fancy words, no figures of speech, no clever phrasing. If a simpler word says the same thing, use it. Read the PR body once more for this before publishing.
+- **Explain unclear code names:** the first time a variable, function or field with a name that is not obvious (for example `assgnd_allocatable`) appears in `pr_body.md`, a commit message or a reply, say in plain words what it holds or does, e.g. "`assgnd_allocatable` (names given ALLOCATABLE by a statement before their declaration)". Skip it for names that explain themselves.
 
 ## The PR description (the user's form)
 `fix-issue` Phase 4 asks for the headings Summary, Scope, Verification and Rationale. Do not use them. The user wants `pr_body.md` to explain the issue simply and then explain the fix simply, so that someone who has not read the issue follows it in about a minute. Just before you write it, read the example `__SKILLS__/lfortran-batch-fix/assets/pr_body_example.md` and write yours the same way:

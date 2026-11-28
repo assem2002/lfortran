@@ -78,9 +78,12 @@ was=$(git symbolic-ref -q --short HEAD || echo "detached at ${old:0:10}")
 git checkout -q --detach "$target" || exit 2
 # gcc writes its temporary files to TMPDIR; keep them off /.
 export TMPDIR=$WORK/tmp
+# Main links a bare -lzstd; this directory holds only the conda libzstd.a.
+ZSTD_LIB=$WORK/tmp/zstd-lib
+[ -e "$ZSTD_LIB/libzstd.a" ] && export LIBRARY_PATH=$ZSTD_LIB${LIBRARY_PATH:+:$LIBRARY_PATH}
 : > "$log"
 # The lf env's old `shell` breaks configure since upstream bd263f9eba.
-if ! grep -q '^LFORTRAN_SHELL:' CMakeCache.txt; then
+if ! grep -q '^LFORTRAN_SHELL:FILEPATH=/usr/bin/bash$' CMakeCache.txt; then
     cmake -DLFORTRAN_SHELL=/usr/bin/bash . >> "$log" 2>&1 || { echo "build_main.sh: cmake failed, see $log" >&2; exit 4; }
 elif ! git diff --quiet "$old" "$target" -- "${GEN_INPUTS[@]}"; then
     bash ./build0.sh >> "$log" 2>&1 || { echo "build_main.sh: build0.sh failed, see $log" >&2; exit 4; }
