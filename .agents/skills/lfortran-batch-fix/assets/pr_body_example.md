@@ -5,6 +5,10 @@ This is the body written for lfortran/lfortran#14720. Write yours the same way, 
 ````markdown
 Fixes #14720
 
+## TLDR
+
+An operator call whose operand had the right type but the wrong kind crashed the compiler. `use_overloaded` picked a user-defined operator by type only, not kind. It now compares the kind too, so a wrong kind gives an error and the right version is chosen.
+
 ## The issue
 
 A user-defined `+` that takes an `integer(8)` was used with an `integer(4)`:

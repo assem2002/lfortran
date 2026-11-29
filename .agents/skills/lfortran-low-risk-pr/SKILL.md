@@ -246,7 +246,7 @@ Every point must hold. When one is unclear, it is not low risk.
 4. **Only matching references change.** Updated `tests/reference/` files differ only in that message's text or location.
 5. **Tested.** The message is covered by a reference test (for example `tests/errors/continue_compilation_1.f90`) that shows the corrected text.
 
-Before a `new_integration_test` PR is pushed, the new test must already pass locally on upstream main in the default, `--fast` and `--std=f23` modes and with gfortran, and its name must be free (`check_test_names.sh` of the batch-fix skill). The PR description uses the user's usual form (Fixes #N, The issue, Why it happened, The fix, Tests), says that main already gives the right result and names the PR that fixed it.
+Before a `new_integration_test` PR is pushed, the new test must already pass locally on upstream main in the default, `--fast` and `--std=f23` modes and with gfortran, and its name must be free (`check_test_names.sh` of the batch-fix skill). The PR description uses the user's usual form (Fixes #N, TLDR, The issue, Why it happened, The fix, Tests), says that main already gives the right result and names the PR that fixed it.
 
 Before a `register_entry` PR is pushed: the new test fails on main and passes on the branch and the fix-mre targeted checks pass.
 

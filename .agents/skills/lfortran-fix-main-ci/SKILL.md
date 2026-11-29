@@ -122,8 +122,8 @@ Then follow `machine.md` in the new state directory, with these points:
   with "error opening '/media/.../.git': Permission denied" (`gh` is a snap),
   open the PR from the home checkout:
   `cd ~/lfortran_test/lfortran && gh pr create --repo lfortran/lfortran --draft --base main --head <your GitHub login>:<branch> --title "..." --body-file - < <body copied to ~/lfortran_test/...>`.
-- The PR body uses the user's form (`Fixes #N`, The issue, Why it happened,
-  The fix, Tests). Right after `Fixes`, one line links the CI run and names the
+- The PR body uses the user's form (`Fixes #N`, TLDR, The issue, Why it
+  happened, The fix, Tests). Right after `Fixes`, one line links the CI run and names the
   PR that caused it. A fix to an ASR pass shows, in The fix, that pass's
   Fortran for the MRE before and after (the batch-fix `machine.md` rule
   "Pass fixes").

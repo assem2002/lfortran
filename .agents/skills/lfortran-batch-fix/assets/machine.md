@@ -85,6 +85,7 @@ Rules that follow from sharing one slot:
 `fix-issue` Phase 4 asks for the headings Summary, Scope, Verification and Rationale. Do not use them. The user wants `pr_body.md` to explain the issue simply and then explain the fix simply, so that someone who has not read the issue follows it in about a minute. Just before you write it, read the example `__SKILLS__/lfortran-batch-fix/assets/pr_body_example.md` and write yours the same way:
 
 - `Fixes #<N>` on the first line, one line per issue the PR fixes.
+- `## TLDR` (the user's rule, 2026-11-29): right after the `Fixes` lines, two or three sentences for a reader who reads nothing else: which code failed and how, the cause (name the function), and what the fix changes. No code blocks, no tests. Write it last, from the sections below.
 - `## The issue`: the few lines of Fortran that show the bug (not the whole test), what LFortran did with them (the real error text or the wrong result, shortened), and what is right (what gfortran does).
 - `## Why it happened`: two or three sentences that name the function and say what it did wrong.
 - `## The fix`: what the code does now and in which file. Add a small before/after table only when the fix changes more than one case. If a related case stays broken, end with one line `Not covered: ...`.
