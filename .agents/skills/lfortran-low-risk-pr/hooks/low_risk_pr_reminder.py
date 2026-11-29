@@ -12,6 +12,9 @@ except Exception:
 cmd = (data.get("tool_input") or {}).get("command") or ""
 if not re.search(r"\bgh\s+pr\s+create\b|publish_pr\.sh\s+\d+|\bgit\s+(-C\s+\S+\s+)?push\b", cmd):
     sys.exit(0)
+if re.search(r"publish_pr\.sh\s+\d+.*--pre-review", cmd):
+    # Opened before its review, with CI held: judge it after the clean round.
+    sys.exit(0)
 print(json.dumps({
     "hookSpecificOutput": {
         "hookEventName": "PostToolUse",
