@@ -369,6 +369,10 @@ only once, redirect to a log file and then examine the log file.
 - Fork workflow: fork the upstream lfortran/lfortran repository to your own
   username, then push PRs as branches into your fork and send a PR from there.
   Never push branches to upstream.
+- Every PR must have "Allow edits by maintainers" on. After opening one, set
+  `maintainer_can_modify` to true (`gh api -X PATCH
+  repos/lfortran/lfortran/pulls/<N> -F maintainer_can_modify=true`, or pass it
+  to the MCP create/update call, where it is off when left out) and check it.
 - GitHub access: the `gh` commands in this file and the skills name the
   required GitHub operation. Use `gh` where it works. In a cloud session, or
   whenever the session instructions recommend GitHub MCP tools over `gh`, use

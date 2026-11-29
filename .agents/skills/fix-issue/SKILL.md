@@ -399,6 +399,11 @@ the coordinator to grant a Quick CI slot (`references/batch.md`). It should:
 3. `gh pr create --repo lfortran/lfortran --base main --head <login>:<branch> --draft --title "<title>" --body-file .fix-issue/<id>/pr_body.md`.
    The title is the commit subject when there is a single commit. Otherwise
    it is a `fix: ...` summary of the issue.
+4. Turn on "Allow edits by maintainers", so maintainers can rebase the PR in
+   place: `gh api -X PATCH repos/lfortran/lfortran/pulls/<N> -F maintainer_can_modify=true`,
+   or with MCP tools pass `maintainer_can_modify: true` to the create or update
+   call (it is off when left out). Check that
+   `gh pr view <N> --repo lfortran/lfortran --json maintainerCanModify` is `true`.
 
 Report: the PR number, URL, and head SHA. Record them in `state.md`.
 
